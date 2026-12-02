@@ -107,7 +107,7 @@ T.ComboBox {
         }
 
         background: Rectangle {
-            color: itemDelegate.hovered ? "#f3f3f3" : "transparent"
+            color: itemDelegate.hovered ? "#e0e0e0" : "transparent"
             radius: 4
             // 每一个 Delegate 里的蓝色指示条（Fluent 灵魂细节）
             Rectangle {
