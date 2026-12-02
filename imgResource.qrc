@@ -1,0 +1,30 @@
+<RCC>
+    <qresource prefix="/image">
+        <file>Resource/image/close.png</file>
+        <file>Resource/image/login.png</file>
+        <file>Resource/image/maxwindow.png</file>
+        <file>Resource/image/minwindow.png</file>
+        <file>Resource/image/airplane.png</file>
+        <file>Resource/image/min.png</file>
+        <file>Resource/image/max.png</file>
+        <file>Resource/image/time.png</file>
+        <file>Resource/image/exel.png</file>
+        <file>Resource/image/pexels1.jpg</file>
+        <file>Resource/image/pexels2.jpg</file>
+        <file>Resource/image/switch.png</file>
+        <file>Resource/image/level.png</file>
+        <file>Resource/image/RWY.png</file>
+        <file>Resource/image/parameter.png</file>
+        <file>Resource/image/confirm.png</file>
+        <file>Resource/image/clean.png</file>
+        <file>Resource/image/export.png</file>
+        <file>Resource/image/clock.png</file>
+        <file>Resource/image/delete.png</file>
+        <file>Resource/image/spinBoxUp.png</file>
+        <file>Resource/image/spinBoxDown.png</file>
+        <file>Resource/image/comboBoxArrow.png</file>
+        <file>Resource/image/remind.png</file>
+        <file>Resource/image/true.png</file>
+        <file>Resource/image/error.png</file>
+    </qresource>
+</RCC>

@@ -1,0 +1,26 @@
+<RCC>
+    <qresource prefix="/">
+        <file>main.qml</file>
+        <file>Code/RadExerciseGeneratorMainWindow.qml</file>
+        <file>Code/TopBar/TopBar.qml</file>
+        <file>Code/BottomMainWindow/BottomMainWindow.qml</file>
+        <file>Code/CommonWidget/CommonCombo.qml</file>
+        <file>Code/BottomMainWindow/AirportAndRwyBlock.qml</file>
+        <file>Code/BottomMainWindow/PlanParameterBlock.qml</file>
+        <file>Code/BottomMainWindow/AppearTimeBlock.qml</file>
+        <file>Code/BottomMainWindow/AppearLevelBlock.qml</file>
+        <file>Code/BottomMainWindow/ConfirmAndCleanButton.qml</file>
+        <file>Code/BottomMainWindow/ExportAndDeleteAllPlanRow.qml</file>
+        <file>Code/BottomMainWindow/PlanTable.qml</file>
+        <file>Code/BottomMainWindow/PlanPreviewStackPage.qml</file>
+        <file>Code/BottomMainWindow/RadExerciseGeneratorHelpStackPage.qml</file>
+        <file>Code/BasicSingleton/BasicSingleton.qml</file>
+        <file>Code/BasicSingleton/qmldir</file>
+        <file>Code/CommonWidget/Message.qml</file>
+        <file>Code/BottomMainWindow/AppearSpeedBlock.qml</file>
+        <file>Code/CommonWidget/FluComboBox.qml</file>
+        <file>Code/CommonWidget/CommonTimePicker.qml</file>
+        <file>Code/CommonWidget/CommonToggleSwitch.qml</file>
+        <file>Code/CommonWidget/CommonAskWindow.qml</file>
+    </qresource>
+</RCC>

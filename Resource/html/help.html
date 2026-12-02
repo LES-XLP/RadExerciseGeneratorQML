@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>航空器计划生成程序 - 操作指南</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        }
+
+        body {
+            background: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            padding: 0px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        header {
+            background: #2c3e50;
+            color: white;
+            padding: 10px 10px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .section {
+            margin-bottom: 35px;
+            padding-bottom: 25px;
+            margin-top:-15px;
+            border-bottom: 1px solid #eaeaea;
+        }
+
+        .section:last-child {
+            border-bottom: none;
+        }
+
+        .section-title {
+            color: #2c3e50;
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #3498db;
+        }
+
+        .step {
+            margin-bottom: 25px;
+        }
+
+        .step-title {
+            font-size: 1.2rem;
+            color: #3498db;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+
+        .step-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 26px;
+            height: 26px;
+            background: #3498db;
+            color: white;
+            border-radius: 50%;
+            font-weight: bold;
+            font-size: 0.9rem;
+            margin-right: 10px;
+        }
+
+        .step-content {
+            padding-left: 36px;
+            line-height:2.5;
+
+        }
+
+        .example-box {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 15px 0;
+        }
+
+        .example-title {
+            font-weight: bold;
+            color: #27ae60;
+            margin-bottom: 8px;
+        }
+
+        .example-content {
+            font-family: 'Courier New', monospace;
+            background: #2c3e50;
+            color: white;
+            padding: 12px;
+            border-radius: 6px;
+            margin-top: 8px;
+            overflow-x: auto;
+            font-size: 0.9rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 0.95rem;
+        }
+
+        th {
+            background: #3498db;
+            color: white;
+            text-align: left;
+            padding: 10px 12px;
+        }
+
+        td {
+            padding: 8px 12px;
+            border-bottom: 1px solid #eee;
+        }
+
+        tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+
+        .note {
+            background: #f8f9fa;
+            border-left: 4px solid #f39c12;
+            padding: 12px 15px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+            font-size: 0.9rem;
+        }
+
+        .highlight {
+            background: #fff8e1;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-weight: 500;
+        }
+
+        footer {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 20px;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        .quick-ref {
+            background: #e8f4fc;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .quick-ref h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+
+        .quick-ref ul {
+            list-style-type: none;
+        }
+
+        .quick-ref li {
+            margin-bottom: 8px;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .quick-ref li:before {
+            content: "•";
+            color: #3498db;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="content">
+            <div class="section">
+                <h2 class="section-title">操作步骤详解</h2>
+                <div class="step">
+                    <div class="step-title">
+                        <span class="step-number">1</span>
+                        <strong>机场与跑道设置</strong>
+                    </div>
+                    <div class="step-content">
+                        <p>选择本地机场：<span class="highlight">ZSPD</span></p>
+                        <p>练习使用跑道：<span class="highlight">36L</span></p>
+                        <div class="note">
+                            <strong>说明：</strong> 使用机场为ZSPD，使用跑道为36L。
+                        </div>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-title">
+                        <span class="step-number">2</span>
+                        <strong>计划参数设置</strong>
+                    </div>
+                    <div class="step-content">
+                        <p><strong>生成进/离场计划</strong>：右侧切换按钮切换本批次生成进/离场计划（本说明以生成进场为例）</p>
+                        <p>生成计划数量：<span class="highlight">8</span></p>
+                        <p>进场程序：<span class="highlight">MADUK33</span></p>
+                        <p>出现位置：<span class="highlight">MADUK</span></p>
+                        <div class="note">
+                            <strong>说明：</strong> 本次生成8个进场计划，使用进场程序MADUK33，在该程序上的MADUK点出现。
+                        </div>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-title">
+                        <span class="step-number">3</span>
+                        <strong>配置时间参数</strong>
+                    </div>
+                    <div class="step-content">
+                        <p><strong>首架出现时间：</strong>练习开始后的第xx时xx分xx秒，本次生成的计划中的第一架飞机出现</p>
+                        <div class="note">
+                            <strong>说明：</strong> 本次生成的8个进场计划中的第一架航空器在练习开始后的第15分30秒出现。
+                        </div>
+
+                        <p><strong>后续飞机出现时间间隔模式：</strong>右侧切换按钮切换固定出现间隔或随机出现间隔</p>
+                        <table>
+                            <tr>
+                                <th>模式</th>
+                                <th>参数设置</th>
+                                <th>生成规则示例</th>
+                            </tr>
+                            <tr>
+                                <td><strong>固定间隔</strong></td>
+                                <td>间隔分钟数</td>
+                                <td>后续第2-8架固定间隔5分钟依次出现：<br><code>00:15:30 → 00:20:30 → 00:25:30 -> ............</code></td>
+                            </tr>
+                            <tr>
+                                <td><strong>随机间隔</strong></td>
+                                <td>下限-上限</td>
+                                <td>后续第2-8架随机3-5分钟之间某个值依次出现：<br><code>00:15:30 → 00:18:45 → 00:22:20</code></td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-title">
+                        <span class="step-number">4</span>
+                        <strong>设置高度参数</strong>
+                    </div>
+                    <div class="step-content">
+                        <p><strong>飞机出现高度</strong>：右侧切换按钮切换固定出现高度或随机出现高度
+                        <table>
+                            <tr>
+                                <th>模式</th>
+                                <th>参数设置</th>
+                                <th>适用场景</th>
+                            </tr>
+                            <tr>
+                                <td><strong>固定高度</strong></td>
+                                <td>单一高度值</td>
+                                <td><span class="highlight">6000米</span>：本次生成的8架航空器出现高度统一为6000米</td>
+                            </tr>
+                            <tr>
+                                <td><strong>随机高度</strong></td>
+                                <td>下限-上限</td>
+                                <td><span class="highlight">6000-6100米</span>：本次生成的8架航空器出现高度为6000米-6100米之间随机</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-title">
+                        <span class="step-number">5</span>
+                        <strong>确认生成计划</strong>
+                    </div>
+                    <div class="step-content">
+                        <p>点击"确认生成计划"按钮，系统将根据您的设置生成飞行计划。支持多次点击生成多批次计划</p>
+
+                        <div class="note">
+                            <strong>提示：</strong> 每次生成的计划会追加到列表中。确认所有计划满足要求后，在预览区域右上角导出保存为练习文件。
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title">实用示例</h2>
+
+                <div class="example-box">
+                    <div class="example-title">示例1：生成进场计划（固定出现间隔，固定出现高度）</div>
+                    <div class="example-content">
+                        1. 机场: ZSPD, 跑道: RWY36L
+                        <br>
+                        2. 数量: 5
+                        <br>
+                        3. 程序: 进场程序 (ILS-Z RWY36L, 第一个航路点: LAMEN)
+                        <br>
+                        4. 时间: 首架 00:15:30, 固定间隔 5分钟
+                        <br>
+                        5. 高度: 固定高度 6000米
+                        <br>
+                        生成结果:
+                        <br>
+                        CCA101 00:15:30 6000米 LAMEN→BULUS→RWY36L
+                        <br>
+                        CSN202 00:20:30 6000米 LAMEN→BULUS→RWY36L
+                        <br>
+                        HDA303 00:25:30 6000米 LAMEN→BULUS→RWY36L
+                        <br>
+                        CES204 00:30:30 6000米 LAMEN→BULUS→RWY36L
+                        <br>
+                        DLH205 00:35:30 6000米 LAMEN→BULUS→RWY36L
+                    </div>
+                </div>
+
+                <div class="example-box">
+                    <div class="example-title">示例2：生成离场计划（随机出现间隔，随机出现高度）</div>
+                    <div class="example-content">
+                        1. 机场: ZBAA, 跑道: RWY17R
+                        <br>
+                        2. 数量: 3
+                        <br>
+                        3. 程序: 离场程序 (SID-1A RWY17R, 第一个航路点: ODULO)
+                        <br>
+                        4. 时间: 首架 00:10:00, 随机间隔 3-5分钟
+                        <br>
+                        5. 高度: 随机高度 3000-4500米
+                        <br>
+                        生成结果:
+                        <br>
+                        CCA102 00:10:00 3200米 RWY17R→ODULO→PIKAS
+                        <br>
+                        CSN203 00:13:45 4100米 RWY17R→ODULO→PIKAS
+                        <br>
+                        HDA304 00:17:20 3800米 RWY17R→ODULO→PIKAS
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>© 2023 航空器计划生成系统 | 版本 2.1.0</p>
+        </footer>
+    </div>
+</body>
+
+</html>
